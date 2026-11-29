@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — ChineseBuddy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0F6B50;
+      --primary-dark: #0B2A20;
+      --secondary: #0A4F3B;
+      --gold: #8F6108;
+      --cream: #EAF3EE;
+      --primary-light: #DFEFE8;
+      --text: #0B2A20;
+      --text-muted: #47645A; /* the app's slate, a touch darker for AA contrast on tinted boxes */
+      --white: #ffffff;
+      --border: rgba(11, 42, 32, 0.12);
+      --radius: 12px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .header {
+      width: 100%;
+      background: var(--primary-dark);
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .header .badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .header h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      color: var(--cream);
+      font-size: 22px;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 520px;
+      padding: 32px 20px 48px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 32px 24px;
+      box-shadow: 0 2px 12px rgba(11, 42, 32, 0.08);
+    }
+
+    .card h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    input[type="email"],
+    input[type="text"],
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      color: var(--text);
+      background: var(--white);
+      transition: border-color 0.2s;
+      outline: none;
+    }
+
+    input[type="email"]:focus,
+    input[type="text"]:focus,
+    textarea:focus {
+      border-color: var(--primary);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .btn {
+      display: block;
+      box-sizing: border-box;
+      text-align: center;
+      text-decoration: none;
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 8px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-primary:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+
+    .success-message {
+      display: none;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .success-message .checkmark {
+      width: 56px;
+      height: 56px;
+      background: var(--primary-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+
+    .success-message .checkmark svg {
+      width: 28px;
+      height: 28px;
+      color: var(--primary);
+    }
+
+    .success-message h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 20px;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .success-message p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 0;
+    }
+
+    a { color: var(--primary); }
+
+    .footer {
+      text-align: center;
+      padding: 24px 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .footer a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <img class="badge" src="icon.png" width="40" height="40" alt="">
+    <h1>ChineseBuddy</h1>
+  </div>
+
+  <div class="container">
+    <div class="card">
+      <h2>Contact Us</h2>
+      <p>Have a question, found a bug, or want to know more about how ChineseBuddy works fully offline? Send us an email and we'll get back to you as soon as possible. (For deleting your data, see the <a href="delete-account.html">Delete Your Data</a> page instead &mdash; it's instant and doesn't require contacting us.)</p>
+      <p><a class="btn btn-primary" href="mailto:giacomo.matzeu.tsg@gmail.com?subject=ChineseBuddy%20support">Email giacomo.matzeu.tsg@gmail.com</a></p>
+      <p class="muted">Please do not include your backup file or any API key in the email.</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>&copy; 2026 ChineseBuddy &middot; <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="terms-of-service.html">Terms of Service</a> &middot; <a href="delete-account.html">Delete Account</a></p>
+  </div>
+
+</body>
+</html>
